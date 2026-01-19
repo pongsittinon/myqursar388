@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  backend:
+    image: 6604101408/project3:backend
+    build:
+      context: ./backend
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+    restart: always
+
+  frontend:
+    image: 6604101408/project3:frontend
+    build:
+      context: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: always
